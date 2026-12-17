@@ -1,0 +1,177 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Academic Performance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Student Academic Performance Dashboard</h1>
+
+        <form id="studentForm">
+
+            <div class="section">
+                <h2>Student Details</h2>
+
+                <label>Student Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label>Student ID</label>
+                <input type="number" id="sid" placeholder="Enter Student ID" required>
+
+                <label>Course</label>
+                <select id="course" required>
+                    <option value="">Select Course</option>
+                    <option>BCA AI and ML</option>
+                    <option>BCA</option>
+                    <option>BBA</option>
+                </select>
+
+                <label>Gender</label>
+                <div class="options">
+                    <label><input type="radio" name="gender" value="Male" required> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Select Subjects</h2>
+
+                <div class="options">
+                    <label><input type="checkbox" name="subject" value="Python" checked> Python</label>
+                    <label><input type="checkbox" name="subject" value="Maths"> Maths</label>
+                    <label><input type="checkbox" name="subject" value="AI"> AI</label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Enter Subject Marks</h2>
+
+                <label>Python Marks</label>
+                <input type="number" id="m1" min="0" max="100" placeholder="Out of 100" required>
+
+                <label>Maths Marks</label>
+                <input type="number" id="m2" min="0" max="100" placeholder="Out of 100" required>
+
+                <label>AI Marks</label>
+                <input type="number" id="m3" min="0" max="100" placeholder="Out of 100" required>
+            </div>
+
+            <button type="submit">Calculate Performance</button>
+
+        </form>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+        alert("Welcome to Student Academic Performance Dashboard!");
+
+        document.getElementById("studentForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let confirmBox = confirm("Do you want to calculate your academic performance?");
+
+            if (!confirmBox) {
+                return;
+            }
+
+            let name = prompt("Enter Student Name:");
+
+            if (name == null || name.trim() == "") {
+                document.getElementById("result").innerHTML = "Please enter a valid student name.";
+                return;
+            }
+
+            document.getElementById("name").value = name;
+
+            let id = document.getElementById("sid").value;
+            let course = document.getElementById("course").value;
+
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            let m1 = Number(document.getElementById("m1").value);
+            let m2 = Number(document.getElementById("m2").value);
+            let m3 = Number(document.getElementById("m3").value);
+
+            let selectedSubjects = document.querySelectorAll('input[name="subject"]:checked');
+
+            let subjects = [];
+
+            selectedSubjects.forEach(function(subject) {
+                subjects.push(subject.value);
+            });
+
+            if (id == "" || course == "" || gender == null || subjects.length == 0) {
+                document.getElementById("result").innerHTML = "Please fill all student details and select subjects.";
+                return;
+            }
+
+            if (
+                document.getElementById("m1").value == "" ||
+                document.getElementById("m2").value == "" ||
+                document.getElementById("m3").value == "" ||
+                m1 < 0 || m1 > 100 ||
+                m2 < 0 || m2 > 100 ||
+                m3 < 0 || m3 > 100
+            ) {
+                document.getElementById("result").innerHTML =
+                    "Invalid Marks! Enter marks between 0 and 100.";
+                return;
+            }
+
+            let total = m1 + m2 + m3;
+            let average = total / 3;
+
+            let passed = m1 >= 40 && m2 >= 40 && m3 >= 40;
+
+            let grade;
+
+            if (!passed) {
+                grade = "Fail";
+            }
+            else if (average >= 90) {
+                grade = "A+";
+            }
+            else if (average >= 80) {
+                grade = "A";
+            }
+            else if (average >= 70) {
+                grade = "B";
+            }
+            else if (average >= 60) {
+                grade = "C";
+            }
+            else {
+                grade = "D";
+            }
+
+            let eligibility = passed ? "Eligible" : "Not Eligible";
+
+            document.getElementById("result").innerHTML =
+                "<h2>Student Result</h2>" +
+                "<p>Name: " + name + "</p>" +
+                "<p>Student ID: " + id + "</p>" +
+                "<p>Course: " + course + "</p>" +
+                "<p>Gender: " + gender.value + "</p>" +
+                "<p>Selected Subjects: " + subjects.join(", ") + "</p>" +
+                "<p>Python Marks: " + m1 + "</p>" +
+                "<p>Maths Marks: " + m2 + "</p>" +
+                "<p>AI Marks: " + m3 + "</p>" +
+                "<p>Total Marks: " + total + "</p>" +
+                "<p>Average Marks: " + average.toFixed(2) + "</p>" +
+                "<p>Grade: " + grade + "</p>" +
+                "<p>Result: " + (passed ? "Pass" : "Fail") + "</p>" +
+                "<p>Semester Eligibility: " + eligibility + "</p>";
+        });
+    </script>
+
+</body>
+</html>
